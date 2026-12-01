@@ -5,6 +5,7 @@ import express from "express";
 import alumnosRouter from "./routes/alumnosRoutes.js";
 import profesoresRouter from "./routes/profesoresRoutes.js";
 import materiasRouter from "./routes/materiasRoutes.js";
+import notasRouter from "./routes/notasRoutes.js";
 
 // El famoso servidor!!!!!!
 const app = express();
@@ -27,6 +28,7 @@ app.use(express.json());
 app.use("/alumnos" , alumnosRouter);
 app.use("/profesores" , profesoresRouter);
 app.use("/materias" , materiasRouter);
+app.use("/notas" , notasRouter);
 
 //Levanta el servidor
 app.listen( port, () => {
