@@ -25,6 +25,18 @@ body -> cuerpo de la petición (datos que mandó el cliente) y todo,
 gracias a este middleware de express.*/
 app.use(express.json()); 
 
+/*- Allow-Origin: *: permite solicitudes desde cualquier origen.
+- Allow-Methods: habilita esos métodos HTTP.
+- Allow-Headers: permite enviar el encabezado Content-Type.
+- next(): permite que la petición continúe hacia la ruta correspondiente. 
+Después hay que restringir el permiso de las solicitudes.*/
+app.use((req, res, next) => {
+    res.header("Access-Control-Allow-Origin", "*");
+    res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE");
+    res.header("Access-Control-Allow-Headers", "Content-Type");
+    next();
+});
+
 //El middleware para manejar la ruta de alumnos
 app.use("/alumnos" , alumnosRouter);
 app.use("/profesores" , profesoresRouter);
