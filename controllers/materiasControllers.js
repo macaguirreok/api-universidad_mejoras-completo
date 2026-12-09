@@ -1,28 +1,23 @@
 import connection from "../database.js";
 
 export const getMaterias = async (req, res) => {
-    /* req tiene la petición que llega, res nos permite enviar una
-    respuesta al cliente */
-
     try {
-        /* Ponemos el try porque la consulta puede fallar por problemas de conexión,
-        errores en el nombre de una tabla o columna, problemas de permisos, etc. */
-
-        /* [materias] recibe el primer elemento del resultado que devuelve mysql2 */
-
         const [materias] = await connection.query(
-            "SELECT * FROM materias"
+            `SELECT
+                materias.id_materia,
+                materias.id_profesor,
+                materias.nombre,
+                profesores.nombre AS nombre_profesor
+            FROM materias
+            INNER JOIN profesores
+                ON materias.id_profesor = profesores.id_profesor`
         );
 
-        res.status(200).json(materias); // Convierte materias a JSON
+        res.status(200).json(materias);
 
     } catch(error) {
-
         console.error(error);
-
-        res.status(500).json({
-            mensaje: "Error interno del servidor"
-        });
+        res.status(500).json({ mensaje: "Error interno del servidor" });
     }
 };
 
