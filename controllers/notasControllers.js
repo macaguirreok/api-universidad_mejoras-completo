@@ -5,19 +5,24 @@ export const getNotas = async (req, res) => {
     try {
 
         const [notas] = await connection.query(
-            `SELECT
-                alumnos.nombre AS alumno,
-                materias.nombre AS materia,
-                notas.nota,
-                notas.fecha
-            FROM notas
-            INNER JOIN inscripciones
-                ON notas.id_inscripcion = inscripciones.id_inscripcion
-            INNER JOIN alumnos
-                ON inscripciones.id_alumno = alumnos.id_alumno
-            INNER JOIN materias
-                ON inscripciones.id_materia = materias.id_materia`
-        );
+    `SELECT
+        notas.id_nota,
+        notas.id_inscripcion,
+        inscripciones.id_alumno,
+        inscripciones.id_materia,
+        inscripciones.anio_cursada,
+        alumnos.nombre AS alumno,
+        materias.nombre AS materia,
+        notas.nota,
+        notas.fecha
+    FROM notas
+    INNER JOIN inscripciones
+        ON notas.id_inscripcion = inscripciones.id_inscripcion
+    INNER JOIN alumnos
+        ON inscripciones.id_alumno = alumnos.id_alumno
+    INNER JOIN materias
+        ON inscripciones.id_materia = materias.id_materia`
+);
 
         res.status(200).json(notas);
 
@@ -55,21 +60,26 @@ export const getUnaNota = async (req, res) => {
     try {
 
         const [nota] = await connection.query(
-            `SELECT
-                alumnos.nombre AS alumno,
-                materias.nombre AS materia,
-                notas.nota,
-                notas.fecha
-            FROM notas
-            INNER JOIN inscripciones
-                ON notas.id_inscripcion = inscripciones.id_inscripcion
-            INNER JOIN alumnos
-                ON inscripciones.id_alumno = alumnos.id_alumno
-            INNER JOIN materias
-                ON inscripciones.id_materia = materias.id_materia
-            WHERE notas.id_nota = ?`,
-            [idNota]
-        );
+    `SELECT
+        notas.id_nota,
+        notas.id_inscripcion,
+        inscripciones.id_alumno,
+        inscripciones.id_materia,
+        inscripciones.anio_cursada,
+        alumnos.nombre AS alumno,
+        materias.nombre AS materia,
+        notas.nota,
+        notas.fecha
+    FROM notas
+    INNER JOIN inscripciones
+        ON notas.id_inscripcion = inscripciones.id_inscripcion
+    INNER JOIN alumnos
+        ON inscripciones.id_alumno = alumnos.id_alumno
+    INNER JOIN materias
+        ON inscripciones.id_materia = materias.id_materia
+    WHERE notas.id_nota = ?`,
+    [idNota]
+);
 
         if (nota.length === 0) {
             return res.status(404).json({
